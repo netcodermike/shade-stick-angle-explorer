@@ -10,6 +10,8 @@ Move either slider or select an example. The diagram uses the same units horizon
 
 ## Run locally
 
+Enter a measured shadow length and choose **Estimate elevation** to solve for the light angle using the current stick height. The diagram updates when the result falls within its 6°–84° range.
+
 From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
 
 ## Verify

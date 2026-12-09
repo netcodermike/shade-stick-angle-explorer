@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { measureShadow } from './app.mjs';
+import { elevationFromShadow, measureShadow } from './app.mjs';
+
+test('recovers elevation from a shadow and handles results outside the plot', () => {
+  assert.equal(elevationFromShadow(2, 2), 45);
+  assert.ok(Math.abs(elevationFromShadow(1.5, measureShadow(1.5, 32).length) - 32) < 1e-12);
+  assert.ok(elevationFromShadow(2, 100) < 6);
+  assert.throws(() => elevationFromShadow(2, 0), RangeError);
+});
 
 test('45 degrees gives equal stick height and shadow length', () => {
   const result = measureShadow(2, 45);
